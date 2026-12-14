@@ -1,0 +1,26 @@
+### Exp1 step 1: add 20 products, record BEFORE state
+00:37:51
+product rows: 21
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+couponservice-5f46dc66c8-ts4rn    1/1     Running   0          34s   10.244.0.12   kind-local-k8s-control-plane   <none>           <none>
+mysql-0                           1/1     Running   0          48s   10.244.0.11   kind-local-k8s-control-plane   <none>           <none>
+productservice-7d54d8c896-x5flr   1/1     Running   0          34s   10.244.0.13   kind-local-k8s-control-plane   <none>           <none>
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-mysql-0   Bound    pvc-60faa4b2-3d69-4d53-835b-423e249b7934   1Gi        RWO            standard       <unset>                 48s
+
+### step 2: delete all runtime objects, keep namespace + PVC
+00:37:52
+deployment.apps "couponservice" deleted from catalogue namespace
+deployment.apps "productservice" deleted from catalogue namespace
+statefulset.apps "mysql" deleted from catalogue namespace
+service "couponservice" deleted from catalogue namespace
+service "mysql" deleted from catalogue namespace
+service "productservice" deleted from catalogue namespace
+configmap "app-config" deleted from catalogue namespace
+configmap "kube-root-ca.crt" deleted from catalogue namespace
+secret "db-credentials" deleted from catalogue namespace
+NAME          READY   STATUS        RESTARTS   AGE
+pod/mysql-0   1/1     Terminating   0          49s
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-mysql-0   Bound    pvc-60faa4b2-3d69-4d53-835b-423e249b7934   1Gi        RWO            standard       <unset>                 49s

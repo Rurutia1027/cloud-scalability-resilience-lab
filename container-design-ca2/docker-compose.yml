@@ -1,0 +1,64 @@
+# Same three services as Kubernetes. Product is published on 19090 so it
+# does not clash with kind NodePort 30090. Local images only (v1).
+name: catalogue-compose
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: change-me-lab-only
+      MYSQL_DATABASE: servicedb
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  couponservice:
+    image: couponservice:v1
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/servicedb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: change-me-lab-only
+      COUPONSERVICE_URL: http://couponservice:9091/couponapi/coupons/
+    ports:
+      - "19091:9091"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo >/dev/tcp/127.0.0.1/9091'"]
+      interval: 5s
+      timeout: 3s
+      retries: 36
+      start_period: 40s
+    restart: unless-stopped
+
+  productservice:
+    image: productservice:v1
+    depends_on:
+      mysql:
+        condition: service_healthy
+      couponservice:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/servicedb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: change-me-lab-only
+      COUPONSERVICE_URL: http://couponservice:9091/couponapi/coupons/
+    ports:
+      - "19090:9090"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo >/dev/tcp/127.0.0.1/9090'"]
+      interval: 5s
+      timeout: 3s
+      retries: 36
+      start_period: 40s
+    restart: unless-stopped
+
+volumes:
+  mysql-data:

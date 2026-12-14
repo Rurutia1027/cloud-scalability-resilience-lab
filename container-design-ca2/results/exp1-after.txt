@@ -1,0 +1,29 @@
+### step 3: re-apply the same manifests (MySQL first)
+00:38:05
+namespace/catalogue unchanged
+configmap/app-config created
+secret/db-credentials created
+Warning: spec.SessionAffinity is ignored for headless services
+service/mysql created
+statefulset.apps/mysql created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+deployment.apps/couponservice created
+service/couponservice created
+deployment.apps/productservice created
+service/productservice created
+Waiting for deployment "couponservice" rollout to finish: 0 of 1 updated replicas are available...
+deployment "couponservice" successfully rolled out
+deployment "productservice" successfully rolled out
+00:38:40
+recreate time (apply -> all Ready): 35s
+
+### step 4: AFTER state
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+couponservice-5f46dc66c8-8hxc7    1/1     Running   0          28s   10.244.0.15   kind-local-k8s-control-plane   <none>           <none>
+mysql-0                           1/1     Running   0          35s   10.244.0.14   kind-local-k8s-control-plane   <none>           <none>
+productservice-7d54d8c896-fssrz   1/1     Running   0          28s   10.244.0.16   kind-local-k8s-control-plane   <none>           <none>
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-mysql-0   Bound    pvc-60faa4b2-3d69-4d53-835b-423e249b7934   1Gi        RWO            standard       <unset>                 97s
+product rows after: 21
+POST product -> HTTP 200

@@ -1,0 +1,26 @@
+deployment.apps/productservice scaled
+Waiting for deployment "productservice" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "productservice" rollout to finish: 2 of 3 updated replicas are available...
+deployment "productservice" successfully rolled out
+### warm-up 45s (3 replicas, so new JVMs are warm)
+--- per-pod POST count BEFORE ---
+productservice-7d54d8c896-5q4wf 83180.0
+productservice-7d54d8c896-xc7bj 5753.0
+productservice-7d54d8c896-xhrpv 6191.0
+### Exp2 repeat B, 3 replicas: 20 VUs, 60s
+00:46:39
+    checks_failed......: 0.00%   0 out of 74117
+    http_req_duration..............: avg=15.89ms med=5.4ms  p(95)=88.54ms max=496.82ms
+    http_req_failed................: 0.00% 0 out of 74117
+    http_reqs......................: 74117 1234.495232/s
+--- crictl stats at t=30s ---
+[2J[HCONTAINER           NAME                      CPU %               MEM                 DISK                INODES              SWAP
+343e5f147a98a       couponservice             44.60               307.7MB             90.11kB             15                  0B
+635b00abfc7c3       mysql                     69.29               469.2MB             53.25kB             16                  0B
+770b187f6606a       productservice            28.41               318.5MB             90.11kB             15                  0B
+794152886bf6f       productservice            49.32               308.5MB             90.11kB             15                  0B
+7cb3bb923b2cf       productservice            41.15               300.5MB             90.11kB             15                  0B
+--- per-pod POST count AFTER ---
+productservice-7d54d8c896-5q4wf 107032.0
+productservice-7d54d8c896-xc7bj 31021.0
+productservice-7d54d8c896-xhrpv 31188.0

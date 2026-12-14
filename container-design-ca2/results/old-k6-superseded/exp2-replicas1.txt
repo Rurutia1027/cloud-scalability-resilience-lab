@@ -1,0 +1,76 @@
+### Exp2, 1 replica: warm-up 15s
+### measured run: 20 VUs, 60s, replicas=1
+00:41:01
+running (0m00.9s), 20/20 VUs, 107 complete and 0 interrupted iterations
+running (0m01.9s), 20/20 VUs, 195 complete and 0 interrupted iterations
+running (0m02.9s), 20/20 VUs, 312 complete and 0 interrupted iterations
+running (0m03.9s), 20/20 VUs, 423 complete and 0 interrupted iterations
+running (0m04.9s), 20/20 VUs, 564 complete and 0 interrupted iterations
+running (0m05.9s), 20/20 VUs, 738 complete and 0 interrupted iterations
+running (0m06.9s), 20/20 VUs, 905 complete and 0 interrupted iterations
+running (0m07.9s), 20/20 VUs, 1046 complete and 0 interrupted iterations
+running (0m08.9s), 20/20 VUs, 1271 complete and 0 interrupted iterations
+running (0m09.9s), 20/20 VUs, 1441 complete and 0 interrupted iterations
+running (0m10.9s), 20/20 VUs, 1597 complete and 0 interrupted iterations
+running (0m11.9s), 20/20 VUs, 1762 complete and 0 interrupted iterations
+running (0m12.9s), 20/20 VUs, 1926 complete and 0 interrupted iterations
+running (0m13.9s), 20/20 VUs, 2080 complete and 0 interrupted iterations
+running (0m14.9s), 20/20 VUs, 2279 complete and 0 interrupted iterations
+running (0m15.9s), 20/20 VUs, 2479 complete and 0 interrupted iterations
+running (0m16.9s), 20/20 VUs, 2668 complete and 0 interrupted iterations
+running (0m17.9s), 20/20 VUs, 2860 complete and 0 interrupted iterations
+running (0m18.9s), 20/20 VUs, 3050 complete and 0 interrupted iterations
+running (0m19.9s), 20/20 VUs, 3270 complete and 0 interrupted iterations
+running (0m20.9s), 20/20 VUs, 3509 complete and 0 interrupted iterations
+running (0m21.9s), 20/20 VUs, 3704 complete and 0 interrupted iterations
+running (0m22.9s), 20/20 VUs, 3895 complete and 0 interrupted iterations
+running (0m23.9s), 20/20 VUs, 4105 complete and 0 interrupted iterations
+running (0m24.9s), 20/20 VUs, 4339 complete and 0 interrupted iterations
+running (0m25.9s), 20/20 VUs, 4601 complete and 0 interrupted iterations
+running (0m26.9s), 20/20 VUs, 4850 complete and 0 interrupted iterations
+running (0m27.9s), 20/20 VUs, 5083 complete and 0 interrupted iterations
+running (0m28.9s), 20/20 VUs, 5295 complete and 0 interrupted iterations
+running (0m29.9s), 20/20 VUs, 5558 complete and 0 interrupted iterations
+running (0m30.9s), 20/20 VUs, 5830 complete and 0 interrupted iterations
+running (0m31.9s), 20/20 VUs, 6045 complete and 0 interrupted iterations
+running (0m32.9s), 20/20 VUs, 6266 complete and 0 interrupted iterations
+running (0m33.9s), 20/20 VUs, 6492 complete and 0 interrupted iterations
+running (0m34.9s), 20/20 VUs, 6737 complete and 0 interrupted iterations
+running (0m35.9s), 20/20 VUs, 7015 complete and 0 interrupted iterations
+running (0m36.9s), 20/20 VUs, 7229 complete and 0 interrupted iterations
+running (0m37.9s), 20/20 VUs, 7456 complete and 0 interrupted iterations
+running (0m38.9s), 20/20 VUs, 7679 complete and 0 interrupted iterations
+running (0m39.9s), 20/20 VUs, 7908 complete and 0 interrupted iterations
+running (0m40.9s), 20/20 VUs, 8209 complete and 0 interrupted iterations
+running (0m41.9s), 20/20 VUs, 8471 complete and 0 interrupted iterations
+running (0m42.9s), 20/20 VUs, 8719 complete and 0 interrupted iterations
+running (0m43.9s), 20/20 VUs, 9047 complete and 0 interrupted iterations
+running (0m44.9s), 20/20 VUs, 9333 complete and 0 interrupted iterations
+running (0m45.9s), 20/20 VUs, 9633 complete and 0 interrupted iterations
+running (0m46.9s), 20/20 VUs, 9948 complete and 0 interrupted iterations
+running (0m47.9s), 20/20 VUs, 10282 complete and 0 interrupted iterations
+running (0m48.9s), 20/20 VUs, 10617 complete and 0 interrupted iterations
+running (0m49.9s), 20/20 VUs, 10953 complete and 0 interrupted iterations
+running (0m50.9s), 20/20 VUs, 11320 complete and 0 interrupted iterations
+running (0m51.9s), 20/20 VUs, 11629 complete and 0 interrupted iterations
+running (0m52.9s), 20/20 VUs, 12031 complete and 0 interrupted iterations
+running (0m53.9s), 20/20 VUs, 12428 complete and 0 interrupted iterations
+running (0m54.9s), 20/20 VUs, 12820 complete and 0 interrupted iterations
+running (0m55.9s), 20/20 VUs, 13320 complete and 0 interrupted iterations
+running (0m56.9s), 20/20 VUs, 13695 complete and 0 interrupted iterations
+running (0m57.9s), 20/20 VUs, 14082 complete and 0 interrupted iterations
+running (0m58.9s), 20/20 VUs, 14423 complete and 0 interrupted iterations
+running (0m59.9s), 20/20 VUs, 14871 complete and 0 interrupted iterations
+    checks_total.......: 14924   248.619954/s
+    checks_succeeded...: 100.00% 14924 out of 14924
+    checks_failed......: 0.00%   0 out of 14924
+    http_req_duration..............: avg=79.87ms med=92.24ms p(95)=190.8ms max=397.54ms
+    http_req_failed................: 0.00%  0 out of 14924
+    http_reqs......................: 14924  248.619954/s
+    iterations.....................: 14924  248.619954/s
+running (1m00.0s), 00/20 VUs, 14924 complete and 0 interrupted iterations
+--- crictl stats at t=30s ---
+[2J[HCONTAINER           NAME                      CPU %               MEM                 DISK                INODES              SWAP
+343e5f147a98a       couponservice             38.73               303.2MB             90.11kB             15                  0B
+635b00abfc7c3       mysql                     17.60               433.9MB             53.25kB             16                  0B
+7cb3bb923b2cf       productservice            51.24               283.8MB             90.11kB             15                  0B

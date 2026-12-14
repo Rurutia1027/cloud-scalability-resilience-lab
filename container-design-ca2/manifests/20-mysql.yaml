@@ -1,0 +1,60 @@
+# Single MySQL instance as a StatefulSet; data lives on a PVC, not in the pod.
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: catalogue
+spec:
+  clusterIP: None            # headless, stable DNS name "mysql"
+  selector: {app: mysql}
+  ports:
+    - {name: mysql, port: 3306}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+  namespace: catalogue
+spec:
+  serviceName: mysql
+  replicas: 1
+  selector:
+    matchLabels: {app: mysql}
+  template:
+    metadata:
+      labels: {app: mysql}
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - {name: mysql, containerPort: 3306}
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: db-credentials, key: password}
+            - {name: MYSQL_DATABASE, value: servicedb}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/mysql}
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          # startupProbe keeps liveness from killing first-time data-dir initialisation.
+          startupProbe:
+            exec: {command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD"]}
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            exec: {command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD"]}
+            periodSeconds: 5
+          livenessProbe:
+            exec: {command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD"]}
+            periodSeconds: 10
+            failureThreshold: 6
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests: {storage: 1Gi}

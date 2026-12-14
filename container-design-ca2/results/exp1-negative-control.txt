@@ -1,0 +1,12 @@
+### negative control: delete runtime objects AND the PVC, then recreate
+Warning: spec.SessionAffinity is ignored for headless services
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+Waiting for deployment "couponservice" rollout to finish: 0 of 1 updated replicas are available...
+deployment "couponservice" successfully rolled out
+deployment "productservice" successfully rolled out
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-mysql-0   Bound    pvc-97c376ac-b411-4617-8156-93f546760feb   1Gi        RWO            standard       <unset>                 37s
+product rows after PVC deletion: 0
+{"timestamp":"2026-12-13T00:39:31.182+00:00","status":500,"error":"Internal Server Error","path":"/productapi/products"}
+POST product (coupon table is empty) -> HTTP 500

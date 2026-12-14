@@ -1,0 +1,20 @@
+# Non-secret settings (ConfigMap) and the DB password (Secret), kept outside the images.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: catalogue
+data:
+  SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/servicedb
+  SPRING_DATASOURCE_USERNAME: root
+  # Binds to couponService.url (COUPON_SERVICE_URL would NOT bind).
+  COUPONSERVICE_URL: http://couponservice:9091/couponapi/coupons/
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-credentials
+  namespace: catalogue
+type: Opaque
+stringData:
+  password: change-me-lab-only   # lab value only

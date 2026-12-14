@@ -1,0 +1,30 @@
+deployment.apps/productservice scaled
+Waiting for deployment "productservice" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "productservice" rollout to finish: 2 of 3 updated replicas are available...
+deployment "productservice" successfully rolled out
+NAME                              READY   STATUS    RESTARTS   AGE
+productservice-7d54d8c896-4jr2r   1/1     Running   0          21s
+productservice-7d54d8c896-5q4wf   1/1     Running   0          2m19s
+productservice-7d54d8c896-kkcd2   1/1     Running   0          21s
+### warm-up 15s (3 replicas)
+--- per-pod POST count BEFORE measured run ---
+productservice-7d54d8c896-4jr2r 1100.0
+productservice-7d54d8c896-5q4wf 16584.0
+productservice-7d54d8c896-kkcd2 1317.0
+### measured run: 20 VUs, 60s, replicas=3
+00:42:49
+    checks_failed......: 0.00%   0 out of 51679
+    http_req_duration..............: avg=22.93ms med=4.68ms p(95)=94.99ms max=368.35ms
+    http_req_failed................: 0.00% 0 out of 51679
+    http_reqs......................: 51679 860.341312/s
+--- crictl stats at t=30s ---
+[2J[HCONTAINER           NAME                      CPU %               MEM                 DISK                INODES              SWAP
+343e5f147a98a       couponservice             25.42               307.1MB             90.11kB             15                  0B
+635b00abfc7c3       mysql                     39.97               446.5MB             53.25kB             16                  0B
+7cb3bb923b2cf       productservice            5.95                299.8MB             90.11kB             15                  0B
+9a45e6bbe2e4e       productservice            49.99               283.7MB             90.11kB             15                  0B
+fd426383c6984       productservice            48.77               292MB               90.11kB             15                  0B
+--- per-pod POST count AFTER ---
+productservice-7d54d8c896-4jr2r 19349.0
+productservice-7d54d8c896-5q4wf 32237.0
+productservice-7d54d8c896-kkcd2 19094.0

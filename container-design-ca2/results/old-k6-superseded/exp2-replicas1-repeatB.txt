@@ -1,0 +1,14 @@
+deployment.apps/productservice scaled
+NAME                              READY   STATUS    RESTARTS   AGE
+productservice-7d54d8c896-5q4wf   1/1     Running   0          4m9s
+### Exp2 repeat B, 1 replica (pod already warm): 20 VUs, 60s
+00:44:20
+    checks_failed......: 0.00%   0 out of 42243
+    http_req_duration..............: avg=28.05ms med=32.87ms p(95)=55.42ms max=287.27ms
+    http_req_failed................: 0.00%  0 out of 42243
+    http_reqs......................: 42243  703.401522/s
+--- crictl stats at t=30s ---
+[2J[HCONTAINER           NAME                      CPU %               MEM                 DISK                INODES              SWAP
+343e5f147a98a       couponservice             24.97               307.5MB             90.11kB             15                  0B
+635b00abfc7c3       mysql                     36.72               458.4MB             53.25kB             16                  0B
+7cb3bb923b2cf       productservice            49.72               300.8MB             90.11kB             15                  0B
